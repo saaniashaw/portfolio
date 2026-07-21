@@ -1,22 +1,31 @@
+import type { NavigationItem } from "../types";
 export const navigation = [
   {
     label: "About",
-    to: "about",
+    to: "#about",
   },
   {
     label: "Skills",
-    to: "skills",
+    to: "#skills",
   },
   {
     label: "Experience",
-    to: "experience",
+    to: "#experience",
   },
   {
     label: "Projects",
-    to: "projects",
+    to: "#projects",
+  },
+  {
+    label: "Publication",
+    to: "#publication",
+  },
+  {
+    label: "Education",
+    to: "#education",
   },
   {
     label: "Contact",
-    to: "contact",
+    to: "#contact",
   },
 ];

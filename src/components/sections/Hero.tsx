@@ -1,188 +1,214 @@
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaEnvelope, FaArrowRight } from "react-icons/fa";
+import {
+  FaGithub,
+  FaLinkedin,
+  FaArrowRight,
+  FaMapMarkerAlt,
+} from "react-icons/fa";
+import { SiLeetcode, SiHackerrank } from "react-icons/si";
 
-import Button from "../ui/Button";
 import Container from "../ui/Container";
+import Button from "../ui/Button";
+import Badge from "../ui/Badge";
 
 import { personal } from "../../data/personal";
-
-import profile from "../../assets/images/profile.jpg";
 
 const Hero = () => {
   return (
     <section
       id="home"
-      className="flex min-h-screen items-center py-20"
+      className="relative overflow-hidden pt-36 pb-24"
     >
-      <Container>
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+      {/* Background Blur */}
 
-          {/* LEFT SIDE */}
+      <div className="absolute left-0 top-0 h-96 w-96 rounded-full bg-blue-500/10 blur-[140px]" />
+
+      <div className="absolute right-0 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[160px]" />
+
+      <Container>
+        <div className="grid items-center gap-20 lg:grid-cols-2">
+
+          {/* Left */}
 
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
           >
-            <p className="text-lg font-semibold uppercase tracking-widest text-blue-400">
-              Software Developer
+            <Badge text="Open to Full-Time Software Engineer Opportunities" />
+
+            <p className="mt-8 text-lg text-slate-400">
+              Hi, I'm
             </p>
 
-            <h1 className="mt-6 text-5xl font-extrabold leading-tight text-white lg:text-7xl">
-              Hi, I'm
-              <br />
-
-              <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
-                {personal.name}
-              </span>
+            <h1 className="mt-2 text-5xl font-black leading-tight text-white md:text-7xl">
+              {personal.name}
             </h1>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <h2 className="mt-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-2xl font-bold text-transparent md:text-3xl">
+              Software Developer
+            </h2>
 
-              <span className="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-300">
-                ☕ Java
-              </span>
-
-              <span className="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-300">
-                ⚛ React
-              </span>
-
-              <span className="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-300">
-                📘 TypeScript
-              </span>
-
-              <span className="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-sm text-slate-300">
-                🌱 Spring Boot (Learning)
-              </span>
-
-            </div>
-
-            <p className="mt-8 max-w-xl text-lg leading-8 text-slate-400">
-              Software Developer with hands-on experience building enterprise
-              HRMS applications using React, TypeScript and REST APIs.
-              Passionate about Java backend development and continuously
-              expanding my skills with Spring Boot.
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-400">
+              Building scalable web applications using Java,
+              React, TypeScript and REST APIs.
+              Passionate about solving real-world problems,
+              writing clean code, and continuously learning
+              modern backend technologies.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
-
               <Button href="#projects">
-                <span className="flex items-center gap-2">
-                  View Projects
-                  <FaArrowRight />
-                </span>
+                View Projects
               </Button>
 
               <Button
                 href={personal.resume}
                 variant="secondary"
               >
-                Download Resume
+                Get Resume
               </Button>
-
             </div>
 
-            <div className="mt-10 flex gap-6 text-2xl">
+            <div className="mt-10 flex flex-wrap items-center gap-6 text-slate-400">
 
               <a
                 href={personal.github}
                 target="_blank"
                 rel="noreferrer"
-                className="text-slate-400 transition hover:text-blue-400"
+                className="transition hover:text-blue-400"
               >
-                <FaGithub />
+                <FaGithub size={24} />
               </a>
 
               <a
                 href={personal.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="text-slate-400 transition hover:text-blue-400"
+                className="transition hover:text-blue-400"
               >
-                <FaLinkedin />
+                <FaLinkedin size={24} />
               </a>
 
               <a
-                href={`mailto:${personal.email}`}
-                className="text-slate-400 transition hover:text-blue-400"
+                href={personal.leetcode}
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-yellow-400"
               >
-                <FaEnvelope />
+                <SiLeetcode size={24} />
+              </a>
+
+              <a
+                href={personal.hackerrank}
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-green-400"
+              >
+                <SiHackerrank size={24} />
               </a>
 
             </div>
 
+            <div className="mt-8 flex items-center gap-2 text-slate-500">
+              <FaMapMarkerAlt />
+              <span>{personal.location}</span>
+            </div>
           </motion.div>
-
-          {/* RIGHT SIDE */}
+                    {/* Right */}
 
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="flex justify-center"
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="relative"
           >
-            <div className="w-full max-w-sm rounded-3xl border border-slate-800 bg-slate-900 p-8 shadow-xl">
+            <div className="rounded-3xl border border-slate-800 bg-slate-900/80 p-8 backdrop-blur">
 
-              <img
-                src={profile}
-                alt={personal.name}
-                className="mx-auto h-44 w-44 rounded-full border-4 border-blue-500 object-cover"
-              />
+              <div className="grid grid-cols-2 gap-6">
 
-              <h2 className="mt-6 text-center text-3xl font-bold text-white">
-                {personal.name}
-              </h2>
+                <div className="rounded-2xl bg-slate-950 p-6 text-center">
+                  <h3 className="text-4xl font-bold text-blue-400">
+                    2025
+                  </h3>
 
-              <p className="mt-2 text-center text-blue-400">
-                Software Developer
-              </p>
-
-              <div className="mt-8 space-y-4">
-
-                <div className="flex items-center justify-between rounded-lg bg-slate-800 p-3">
-                  <span className="text-slate-400">
-                    📍 Location
-                  </span>
-
-                  <span className="text-white">
-                    Bengaluru
-                  </span>
+                  <p className="mt-2 text-sm text-slate-400">
+                    Graduate
+                  </p>
                 </div>
 
-                <div className="flex items-center justify-between rounded-lg bg-slate-800 p-3">
-                  <span className="text-slate-400">
-                    🎓 Degree
-                  </span>
+                <div className="rounded-2xl bg-slate-950 p-6 text-center">
+                  <h3 className="text-4xl font-bold text-blue-400">
+                    1+
+                  </h3>
 
-                  <span className="text-white">
-                    B.Tech CSE
-                  </span>
+                  <p className="mt-2 text-sm text-slate-400">
+                    Internship
+                  </p>
                 </div>
 
-                <div className="flex items-center justify-between rounded-lg bg-slate-800 p-3">
-                  <span className="text-slate-400">
-                    💼 Experience
-                  </span>
+                <div className="rounded-2xl bg-slate-950 p-6 text-center">
+                  <h3 className="text-4xl font-bold text-blue-400">
+                    4+
+                  </h3>
 
-                  <span className="text-white">
-                    WorkFall
-                  </span>
+                  <p className="mt-2 text-sm text-slate-400">
+                    Projects
+                  </p>
                 </div>
 
-                <div className="flex items-center justify-between rounded-lg bg-slate-800 p-3">
-                  <span className="text-slate-400">
-                    ☕ Primary
-                  </span>
+                <div className="rounded-2xl bg-slate-950 p-6 text-center">
+                  <h3 className="text-4xl font-bold text-blue-400">
+                    1
+                  </h3>
 
-                  <span className="text-white">
-                    Java
-                  </span>
+                  <p className="mt-2 text-sm text-slate-400">
+                    Publication
+                  </p>
                 </div>
 
               </div>
 
-            </div>
+              <div className="my-8 h-px bg-slate-800" />
 
+              <h3 className="mb-5 text-xl font-semibold text-white">
+                Tech Stack
+              </h3>
+
+              <div className="flex flex-wrap gap-3">
+
+                {[
+                  "Java",
+                  "Spring Boot",
+                  "React",
+                  "TypeScript",
+                  "JavaScript",
+                  "MySQL",
+                  "REST APIs",
+                  "Git",
+                  "GitHub",
+                  "Tailwind CSS",
+                ].map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-slate-700 bg-slate-800 px-4 py-2 text-sm text-slate-300 transition hover:border-blue-500 hover:text-blue-400"
+                  >
+                    {tech}
+                  </span>
+                ))}
+
+              </div>
+
+              <a
+                href="#contact"
+                className="mt-10 inline-flex items-center gap-3 text-blue-400 transition hover:gap-4"
+              >
+                Let's Connect
+
+                <FaArrowRight />
+              </a>
+
+            </div>
           </motion.div>
 
         </div>

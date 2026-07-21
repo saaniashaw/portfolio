@@ -1,30 +1,44 @@
+import type { SkillCategory } from "../types";
 export const skillCategories = [
+  {
+    title: "Languages",
+    skills: [
+      "Java",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "Python (Basics)",
+    ],
+  },
+
   {
     title: "Frontend",
     skills: [
       "React",
-      "TypeScript",
-      "JavaScript",
+      "Tailwind CSS",
       "HTML5",
       "CSS3",
-      "Tailwind CSS",
+      "Bootstrap",
     ],
   },
+
   {
     title: "Backend",
     skills: [
-      "Java",
-      "Spring Boot (Learning)",
+      "Spring Boot",
       "REST APIs",
+      "JSON",
+      "Authentication",
     ],
   },
+
   {
     title: "Database",
     skills: [
       "MySQL",
-      "SQL",
     ],
   },
+
   {
     title: "Tools",
     skills: [
@@ -33,6 +47,17 @@ export const skillCategories = [
       "VS Code",
       "Postman",
       "IntelliJ IDEA",
+    ],
+  },
+
+  {
+    title: "Concepts",
+    skills: [
+      "OOP",
+      "Data Structures",
+      "DBMS",
+      "SDLC",
+      "Agile",
     ],
   },
 ];

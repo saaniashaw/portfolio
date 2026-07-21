@@ -1,85 +1,81 @@
+import { personal } from "./personal";
+import type { Project } from "../types";
 export const projects = [
   {
     title: "HRMS Dashboard",
+
+    featured: true,
+
     description:
-      "Worked on an enterprise Human Resource Management System during my internship at WorkFall. Developed responsive UI components, integrated REST APIs, and implemented employee onboarding and attendance management features using React and TypeScript.",
+      "Enterprise HRMS application developed during my internship. Worked on employee onboarding modules, attendance management, reusable components, and REST API integration.",
 
     tech: [
       "React",
       "TypeScript",
-      "REST API",
       "Tailwind CSS",
+      "REST API",
     ],
 
-    github: "https://github.com/saaniashaw",
+    github: personal.github,
 
     live: "",
-
-    image: "/projects/hrms.png",
-
-    featured: true,
   },
 
   {
     title: "Focus Music Timer",
 
+    featured: true,
+
     description:
-      "A productivity application that combines a Pomodoro timer with background music. Includes multiple focus sessions, break timers, progress tracking, and a modern responsive interface.",
+      "A productivity application featuring Pomodoro sessions, break timers, theme switching, music playback, progress tracking, and responsive design.",
 
     tech: [
       "React",
       "TypeScript",
-      "CSS",
+      "Tailwind CSS",
+      "Vite",
     ],
 
-    github: "https://github.com/saaniashaw",
+    github: personal.github,
 
     live: "",
-
-    image: "/projects/focus.png",
-
-    featured: true,
   },
 
   {
     title: "Weather App",
 
+    featured: false,
+
     description:
-      "A weather forecasting application that fetches real-time weather information using external APIs. Supports city search, temperature details, humidity, and weather conditions.",
+      "Responsive weather application that fetches real-time weather information using REST APIs with a clean user interface.",
 
     tech: [
       "JavaScript",
       "HTML",
       "CSS",
-      "API",
+      "REST API",
     ],
 
-    github: "https://github.com/saaniashaw",
+    github: personal.github,
 
     live: "",
-
-    image: "/projects/weather.png",
-
-    featured: false,
   },
 
   {
     title: "Student Management System",
 
+    featured: false,
+
     description:
-      "Desktop-based Java application for managing student records. Features CRUD operations, student information management, and MySQL database integration.",
+      "Desktop application developed in Java to manage student records, course information, and basic CRUD operations.",
 
     tech: [
       "Java",
       "MySQL",
     ],
 
-    github: "https://github.com/saaniashaw",
+    github: personal.github,
 
     live: "",
-
-    image: "/projects/student.png",
-
-    featured: false,
   },
 ];

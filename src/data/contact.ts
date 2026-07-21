@@ -1,16 +1,35 @@
+import { personal } from "./personal";
 export const contact = {
   title: "Let's Connect",
 
-  description:
-    "I'm currently looking for full-time Software Developer opportunities. Whether you have a job opening, collaboration idea, or just want to connect, I'd love to hear from you.",
+  subtitle:
+    "I'm currently looking for Full-Time Software Engineer opportunities. Feel free to reach out if you'd like to discuss a role, collaborate on a project, or just connect.",
 
-  email: "shaw.saania@gmail.com",
-
-  location: "Bengaluru, India",
-
-  github: "https://github.com/saaniashaw",
-
-  linkedin: "https://www.linkedin.com/in/saania-shaw-435227234",
-
-  resume: "/resume.pdf",
+  cards: [
+    {
+      title: "Email",
+      value: personal.email,
+      link: `mailto:${personal.email}`,
+    },
+    {
+      title: "LinkedIn",
+      value: "Connect with me",
+      link: personal.linkedin,
+    },
+    {
+      title: "GitHub",
+      value: "View my repositories",
+      link: personal.github,
+    },
+    {
+      title: "LeetCode",
+      value: "Coding Practice",
+      link: personal.leetcode,
+    },
+    {
+      title: "HackerRank",
+      value: "Programming Profile",
+      link: personal.hackerrank,
+    },
+  ];
 };
