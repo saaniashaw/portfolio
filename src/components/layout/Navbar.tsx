@@ -82,7 +82,7 @@ const Navbar = () => {
           <ul className="hidden items-center gap-8 lg:flex">
             {navigation.map((item) => {
               const section = item.to.replace("#", "");
-
+console.log(navigation);
               return (
                 <li key={item.to}>
                   <a
